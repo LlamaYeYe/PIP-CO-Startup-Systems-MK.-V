@@ -1,6 +1,6 @@
 # PIP-CO Startup Systems for the Pip-Boy 3000 Mk V
 
-**Version 1.5.0** | Custom boot animations | Wand Company Pip-Boy 3000 Mk V
+**Version 1.1.0** | Custom boot animations | Wand Company Pip-Boy 3000 Mk V
 
 **PIP-CO Startup Systems** replaces the stock Pip-Boy boot animation with a Fallout-themed startup of your choice. Pick one in the app, and it plays instead of the stock boot movie. Pick **Default Bootup** to go back to the stock one.
 
