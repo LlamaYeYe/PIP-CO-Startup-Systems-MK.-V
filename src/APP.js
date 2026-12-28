@@ -1,4 +1,4 @@
-// PIP-CO Startup Systems for the Pip-Boy 3000 Mk V: the menu. Lives in INV > APPS. Pick a startup (Special, Faction, NPC and Custom Bootup categories).
+// PIP-CO Startup Systems for the Pip-Boy 3000 Mk V: the menu. Lives in INV > APPS. Pick a startup (Special, Faction, NPC, Fallout OS and Custom Bootup categories).
 // Pressing the wheel on a startup opens its own screen: Preview (plays the startup now; any turn or press of a wheel stops it), Select (makes it the boot animation) and Back.
 // Select loads USER/STARTUP_ANIMATIONS/STARTUP_RUNTIME.min.js, which puts a wrapper in place of the OS function playBootAnimation so the stock boot movie is replaced by the chosen file.
 // The choice lives in memory, so it lasts until the Pip-Boy restarts. "Default Bootup" puts the stock function back.
@@ -13,20 +13,20 @@
 
   var fs = require('fs'),
     BASE = 'USER/STARTUP_ANIMATIONS/',
-    files = ['VAULTGIRL.avi', 'ENCLAVE_PHASE_2.avi', '', '', '', '', '', 'DEATHCLAW_GIRL.avi', 'MISTER_HANDY.avi', 'MISTER_UHHH_HANDY.avi', 'SEXY_VAULT_GIRL.avi', 'YES_MAN.avi', 'BROTHERHOOD_OF_STEEL.avi', 'MINUTEMEN.avi', 'INSTITUTE.avi', 'MOTHMAN.avi', 'VAULT_TEC.avi', 'NCR.avi', 'CAESARS_LEGION.avi', 'RAILROAD.avi', 'GREAT_KHANS.avi', 'GUNNERS.avi', 'KINGS.avi', 'TUNNEL_SNAKES.avi', 'CLASSIC_MRHOUSE.avi', 'CLASSIC_MRHOUSE_ANIMATED.avi', 'CLASSIC_MRHOUSE_FULLY_ANIMATED.avi', 'DOGMEAT.avi', 'MRHOUSE_TV.avi'],
-    labels = ['Vault Girl', 'Enclave Phase 2', '', '', '', '', '', 'Deathclaw Girl', 'Mister Handy', 'Mister uhhh Handy?', 'Sexy Vault Girl', 'Yes Man', 'Brotherhood of Steel', 'The Minutemen', 'The Institute', 'Mothman', 'Vault-Tec', 'NCR', "Caesar's Legion", 'The Railroad', 'Great Khans', 'Gunners', 'The Kings', 'Tunnel Snakes', 'Classic Mr. House', 'Classic Mr. House Animated', 'Classic Mr. House Fully Animated', 'Dogmeat', 'Mr. House (TV Show)'],
-    groups = [[0, 7, 8, 9, 10, 11, 15, 16], [1, 12, 13, 14, 17, 18, 19, 20, 21, 22, 23], [24, 25, 26, 27, 28], []],
-    names = ['Default Bootup', 'Special Bootups', 'Faction Bootups', 'NPC Bootups', 'Custom Bootups'],
+    files = ['VAULTGIRL.avi', 'ENCLAVE_PHASE_2.avi', 'ROBCO_INDUSTRIES.avi', 'VAULT_TEC_INDUSTRIES.avi', 'WEST_TEK.avi', 'GENERAL_ATOMICS_INTERNATIONAL.avi', 'HALLUCIGEN.avi', 'DEATHCLAW_GIRL.avi', 'MISTER_HANDY.avi', 'MISTER_UHHH_HANDY.avi', 'SEXY_VAULT_GIRL.avi', 'YES_MAN.avi', 'BROTHERHOOD_OF_STEEL.avi', 'MINUTEMEN.avi', 'INSTITUTE.avi', 'MOTHMAN.avi', 'VAULT_TEC.avi', 'NCR.avi', 'CAESARS_LEGION.avi', 'RAILROAD.avi', 'GREAT_KHANS.avi', 'GUNNERS.avi', 'KINGS.avi', 'TUNNEL_SNAKES.avi', 'CLASSIC_MRHOUSE.avi', 'CLASSIC_MRHOUSE_ANIMATED.avi', 'CLASSIC_MRHOUSE_FULLY_ANIMATED.avi', 'DOGMEAT.avi', 'MRHOUSE_TV.avi', 'POSEIDON_ENERGY.avi', 'MASS_FUSION.avi', 'RED_ROCKET.avi', 'CHRYSLUS_MOTORS.avi', 'NUKA_COLA.avi', 'ABRAXODYNE.avi', 'SUPER_DUPER_MART.avi', 'PULOWSKI_PRESERVATION_SERVICES.avi'],
+    labels = ['Vault Girl', 'Enclave Phase 2', 'RobCo Industries', 'Vault-Tec Industries', 'West Tek', 'General Atomics International', 'Hallucigen', 'Deathclaw Girl', 'Mister Handy', 'Mister uhhh Handy?', 'Sexy Vault Girl', 'Yes Man', 'Brotherhood of Steel', 'The Minutemen', 'The Institute', 'Mothman', 'Vault-Tec', 'NCR', "Caesar's Legion", 'The Railroad', 'Great Khans', 'Gunners', 'The Kings', 'Tunnel Snakes', 'Classic Mr. House', 'Classic Mr. House Animated', 'Classic Mr. House Fully Animated', 'Dogmeat', 'Mr. House (TV Show)', 'Poseidon Energy', 'Mass Fusion', 'Red Rocket', 'Chryslus Motors', 'Nuka-Cola', 'Abraxodyne', 'Super-Duper Mart', 'Pulowski Preservation Services'],
+    groups = [[0, 7, 8, 9, 10], [1, 12, 13, 14, 17, 18, 19, 20, 21, 22, 23, 15, 16], [24, 25, 26, 27, 28, 11], [2, 3, 4, 5, 6, 29, 30, 31, 32, 33, 34, 35, 36], []],
+    names = ['Default Bootup', 'Special Bootups', 'Faction Bootups', 'NPC Bootups', 'Fallout OS', 'Custom Bootups'],
     G = Graphics.createArrayBuffer(400, 300, 2, { msb: true, buffer: E.toArrayBuffer(E.memoryArea(268468224, 30000)) }),
     ROWS = 8,
-    secs = new Uint8Array([11, 40, 0, 0, 0, 0, 0, 17, 20, 21, 12, 17, 19, 16, 15, 18, 17, 16, 14, 15, 14, 14, 16, 15, 19, 21, 20, 18, 18]), // the length of each built-in video in seconds
-    present = new Uint8Array(29),
+    secs = new Uint8Array([11, 40, 24, 24, 24, 24, 24, 17, 20, 21, 12, 17, 19, 16, 15, 18, 17, 16, 14, 15, 14, 14, 16, 15, 19, 21, 20, 18, 18, 24, 24, 24, 24, 24, 24, 24, 24]), // the length of each built-in video in seconds
+    present = new Uint8Array(37),
     list, // list[g - 1]: the startups of group g whose file is on the card
-    menu, // the main menu rows: -1 Default Bootup, 1-4 a group that has files, 0 Back
+    menu, // the main menu rows: -1 Default Bootup, 1-5 a group that has files, 0 Back
     title,
     cur, // the OS boot function or the wrapper in place of it (while the app starts)
     active = -1, // the startup in use: -1 = the stock bootup
-    openGroup = 0, // the group whose list is open (1-4), 0 on the main menu
+    openGroup = 0, // the group whose list is open (1-5), 0 on the main menu
     row = 0,
     first = 0, // first visible row of the open list
     panel = -1, // the startup whose own screen is open, or -1
@@ -136,7 +136,7 @@
   function drawLeft(length, counter) {
     var lines = wrap(active < 0 ? names[0] : labels[active], 16, 3),
       i;
-    if (title) G.setColor(3).drawImage(title, 18, 18, { scale: 0.75 });
+    if (title) G.setColor(3).drawImage(title, 18, 18, title.width > 136 ? { scale: 0.75 } : {});
     else put(14, 40, 'PIP-CO STARTUP', 3);
     G.setColor(2).drawLine(150, 12, 150, 286);
     put(14, 108, 'Bootup Enabled:', 2);
@@ -165,7 +165,7 @@
       total = n + 1,
       i,
       r;
-    drawLeft(row < n && items[row] < 29 && secs[items[row]] ? mmss(secs[items[row]]) : '', row + 1 + ' of ' + total);
+    drawLeft(row < n && items[row] < 37 && secs[items[row]] ? mmss(secs[items[row]]) : '', row + 1 + ' of ' + total);
     put(158, 14, names[openGroup], 3);
     G.setColor(2).drawLine(152, 38, 372, 38);
     if (row < first) first = row;
@@ -449,7 +449,7 @@
   Pip.remove = unhook;
   (function () {
     var i, k, data, all, known = {};
-    for (i = 0; i < 29; i++) {
+    for (i = 0; i < 37; i++) {
       present[i] = files[i] && fs.statSync(BASE + files[i]) ? 1 : 0;
       known[files[i].toUpperCase()] = 1;
     }
@@ -467,7 +467,7 @@
         all = [];
       }
     }
-    list[3] = all
+    list[4] = all
       .filter(function (n) {
         var u = n.toUpperCase();
         return u.slice(-4) == '.AVI' && !known[u] && n.charAt(0) != '.';
@@ -479,23 +479,25 @@
       })
       .slice(0, 30)
       .map(function (n, j) {
-        files[29 + j] = n;
-        labels[29 + j] = n.slice(0, -4).split('_').join(' ').slice(0, 32);
-        return 29 + j;
+        files[37 + j] = n;
+        labels[37 + j] = n.slice(0, -4).split('_').join(' ').slice(0, 32);
+        return 37 + j;
       });
     menu = [-1];
-    for (k = 1; k < 5; k++) if (list[k - 1].length) menu.push(k);
+    for (k = 1; k < 6; k++) if (list[k - 1].length) menu.push(k);
     menu.push(0);
     cur = global.playBootAnimation;
     if (cur && cur.pipcoStock) {
       // a wrapper from this app that survives from before (still in memory) stays, found again by its file name; one from an older version of the app, or one whose file is gone, is taken out
       k = cur.pipcoFile ? files.indexOf(cur.pipcoFile) : -1;
-      if (cur.pipcoCat === 2 && k >= 0 && (k > 28 || present[k])) active = k;
+      if (cur.pipcoCat === 2 && k >= 0 && (k > 36 || present[k])) active = k;
       else cur = global.playBootAnimation = cur.pipcoStock;
     }
     try {
       data = fs.readFileSync(BASE + 'TITLE.bin');
-      if (data && data.length == 2156) title = { width: 176, height: 98, bpp: 1, transparent: 0, buffer: data };
+      // the logo: 136 x 76 drawn as it is (the new one), or 176 x 98 drawn at 0.75 (the one from before)
+      if (data && data.length == 1292) title = { width: 136, height: 76, bpp: 1, transparent: 0, buffer: data };
+      else if (data && data.length == 2156) title = { width: 176, height: 98, bpp: 1, transparent: 0, buffer: data };
     } catch (e) {
       // the app draws its name in text instead
     }

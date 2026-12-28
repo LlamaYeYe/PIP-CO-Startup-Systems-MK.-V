@@ -15,9 +15,6 @@ Every startup is a short video that the Pip-Boy plays itself, with its own sound
 - Mister Handy
 - Mister uhhh Handy?
 - Sexy Vault Girl
-- Yes Man
-- Mothman
-- Vault-Tec
 
 **Faction Bootups**
 
@@ -32,6 +29,8 @@ Every startup is a short video that the Pip-Boy plays itself, with its own sound
 - Gunners
 - The Kings
 - Tunnel Snakes
+- Mothman
+- Vault-Tec
 
 **NPC Bootups**
 
@@ -40,6 +39,25 @@ Every startup is a short video that the Pip-Boy plays itself, with its own sound
 - Classic Mr. House Fully Animated
 - Dogmeat
 - Mr. House (TV Show)
+- Yes Man
+
+**Fallout OS**
+
+- RobCo Industries
+- Vault-Tec Industries
+- West Tek
+- General Atomics International
+- Hallucigen
+- Poseidon Energy
+- Mass Fusion
+- Red Rocket
+- Chryslus Motors
+- Nuka-Cola
+- Abraxodyne
+- Super-Duper Mart
+- Pulowski Preservation Services
+
+The Fallout OS startups look like the boot screen of a Fallout company, all in the same layout: the company's logo (each logo has its own animation), a loading bar with three sliding blocks, a short caption and a small copyright line, then the chime. Every one of them begins with the PIP-CO BIOS screen: the PIP-CO Startup Systems logo and a typed list of the Pip-Boy's own parts (processor, memory test, SD card, display, audio, radio, battery, system version), typed with the real keyboard sound; then the screen scrolls away and the company's boot screen starts. Each one runs about 24 seconds in all.
 
 **Custom Bootups**
 
@@ -51,7 +69,7 @@ A category with nothing in it is hidden. If a video file is missing, that startu
 
 ## Install
 
-Copy the `APPINFO` and `USER` folders to the root of the Pip-Boy's SD card (merge them with the folders that are already there), then open **PIP-CO Startup Systems** from INV > APPS. The videos add up to about 48 MB.
+Copy the `APPINFO` and `USER` folders to the root of the Pip-Boy's SD card (merge them with the folders that are already there), then open **PIP-CO Startup Systems** from INV > APPS. The videos add up to about 67 MB.
 
 The app is `USER/startupanimations.js`. The boot wrapper `STARTUP_RUNTIME.min.js`, the logo `TITLE.bin` and the videos go in `USER/STARTUP_ANIMATIONS/`.
 
@@ -70,7 +88,7 @@ Pressing the wheel on a startup opens its own screen with **Preview**, **Select*
 
 ## How it works
 
-Choosing a startup puts a small wrapper in place of the Pip-Boy's own boot-animation function, so your startup plays instead of the stock boot movie. The choice is kept in memory, so it lasts until the Pip-Boy restarts. **Default Bootup** puts the stock one back. When you leave the app its screen and code are given back; only the small wrapper stays in memory. Files that only sit on the SD card, like the startups, use no memory until one plays.
+Choosing a startup puts a small wrapper in place of the Pip-Boy's own boot-animation function, so your startup plays instead of the stock boot movie. When your startup ends, the Pip-Boy waits 2 seconds on its last picture and opens the main menu: the Vault Boy "Success!" screen that the stock boot shows after its movie, and the done sound that goes with it, are left out, because your startup takes the place of the whole stock boot. With **Default Bootup** the stock boot is untouched, Vault Boy included. The choice is kept in memory, so it lasts until the Pip-Boy restarts. **Default Bootup** puts the stock one back. When you leave the app its screen and code are given back; only the small wrapper stays in memory. Files that only sit on the SD card, like the startups, use no memory until one plays.
 
 ## Source
 
